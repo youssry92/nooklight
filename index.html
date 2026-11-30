@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nooklight · Cozy games to play together</title>
+<meta name="description" content="Nooklight makes cozy, funny mobile games to play together with friends and family.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#16123A;--indigo:#2A2366;--plum:#4A3A8F;--amber:#FFB547;--coral:#FF7A6B;--cream:#FFF3DC;--mint:#62D6B8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--cream);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--amber)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.display{font-family:Fredoka,"Arial Rounded MT Bold",sans-serif;font-weight:600}
+header{padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;font-size:30px;color:var(--cream);text-decoration:none}
+.brand span{color:var(--amber)}
+.hero{padding:56px 0 64px;text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(255,181,71,.28),transparent 60%)}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.1;margin:18px 0 12px}
+.hero p{font-size:20px;opacity:.85;max-width:620px;margin:0 auto}
+.games{padding:24px 0 72px}
+.games h2{font-size:32px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.card{background:var(--indigo);border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:2.05/1;object-fit:cover;display:block}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:26px;margin:0;line-height:1.2}
+.card p{margin:0;opacity:.9}
+.badge{align-self:flex-start;font:600 14px Fredoka,"Arial Rounded MT Bold",sans-serif;letter-spacing:.5px;padding:5px 12px;border-radius:999px;background:var(--amber);color:var(--night)}
+.badge.soon{background:var(--mint)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tags span{font-size:14px;padding:3px 10px;border-radius:999px;background:rgba(255,243,220,.12)}
+.links{margin-top:auto;padding-top:8px;font-size:15px}
+footer{border-top:1px solid rgba(255,243,220,.12);padding:28px 0 40px;font-size:14px;opacity:.75}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand display" href="./"><img src="img/icon.png" width="46" height="46" alt="" style="border-radius:12px"><div>nook<span>light</span></div></a></div></header>
+
+<section class="hero"><div class="wrap">
+  <h1 class="display">Cozy games to play together</h1>
+  <p>Nooklight makes funny, friendly mobile games for friends and families. Pick up your phone, invite someone, and play.</p>
+</div></section>
+
+<section class="games"><div class="wrap">
+  <h2 class="display">Our games</h2>
+  <div class="grid">
+    <article class="card">
+      <img src="img/hideseek.jpg" alt="Hide & Seek: Kids vs Mom: a kid in a cozy living room next to the game logo">
+      <div class="body">
+        <span class="badge">Coming soon to Google Play</span>
+        <h3 class="display">Hide &amp; Seek: Kids vs Mom</h3>
+        <p>Hide as toys and furniture, sneak past Mom, or play Mom and find them all. A whole toy-filled house, a spooky night round, and silly surprises like the doorbell and the robot vacuum.</p>
+        <div class="tags"><span>1–4 players</span><span>Online &amp; offline</span><span>Android</span></div>
+        <div class="links"><a href="privacy.html">Privacy policy</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="img/souschef.jpg" alt="Sous Chef: animal chefs cooking in a neon night-market kitchen">
+      <div class="body">
+        <span class="badge soon">In development</span>
+        <h3 class="display">Sous Chef</h3>
+        <p>Chaotic co-op cooking for up to four friends. Chop, fry and serve with a crew of animal chefs, keep the orders coming, and put out the fires before the kitchen goes up in smoke.</p>
+        <div class="tags"><span>Co-op</span><span>Up to 4 players</span><span>Android</span></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 Nooklight · <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></div>
+  <div><a href="privacy.html">Hide &amp; Seek privacy policy</a></div>
+</div></footer>
+</body>
+</html>
