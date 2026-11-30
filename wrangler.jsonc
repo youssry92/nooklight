@@ -1,0 +1,10 @@
+{
+  // Cloudflare serves this folder as a static site (nooklight.net). Deploys on every push to main.
+  "name": "nooklight",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

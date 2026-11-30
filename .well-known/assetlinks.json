@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hideseek.game",
+      "sha256_cert_fingerprints": [
+        "5C:69:96:49:7F:93:6A:52:C5:C9:71:E7:BC:A8:8B:4E:AC:94:62:1B:02:8C:8A:B8:32:5B:CB:83:74:08:96:B5",
+        "9C:64:8B:CB:2B:05:FB:9F:9F:5C:0C:7F:89:B5:55:D2:65:67:64:A3:B4:84:95:88:C6:9A:A6:B7:74:BB:AC:8E"
+      ]
+    }
+  }
+]
