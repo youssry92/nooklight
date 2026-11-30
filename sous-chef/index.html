@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sous Chef · Nooklight</title>
-<meta name="description" content="Chaotic co-op cooking for up to 4 friends with a crew of animal chefs. In development.">
+<meta name="description" content="A co-op cooking game for up to 4 friends, with seven animal chefs and four kitchens, from a seaside pier to a neon street in Seoul. In development.">
 <meta property="og:title" content="Sous Chef">
-<meta property="og:description" content="Cook together. Panic together.">
-<meta property="og:image" content="https://nooklight.net/img/sc/hero.jpg">
+<meta property="og:description" content="Cook together. Panic together. A co-op cooking game for up to 4 friends, in development.">
+<meta property="og:image" content="https://nooklight.net/img/sc/og.jpg">
 <link rel="icon" href="../img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
@@ -16,6 +16,44 @@
   /* Sous Chef's own neon-kitchen accents inside the Nooklight frame */
   .sc { --lamp: #FF5FD2; --ember: #36E0D0; }
   .sc .status.dev { background: #36E0D0; }
+  .sc .g-hero .lede { margin-top: 14px; color: var(--muted); max-width: 40ch; }
+  .sc .g-hero .art img { object-position: 50% 40%; }
+  .sc .strip button img { height: auto; }   /* width/height attributes reserve space; keep the 16:9 shape */
+
+  /* kitchens that ship in the current build */
+  .sc .kitchens { padding: 70px 0 30px; }
+  .sc .kitchens h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .sc .kitchens .intro { margin-top: 12px; color: var(--muted); max-width: 52ch; }
+  .sc .k-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 40px; margin-top: 40px; }
+  .sc .k-grid article { min-width: 0; }
+  .sc .k-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 50px -26px rgba(0,0,0,.75); }
+  .sc .k-grid h3 { font-size: 26px; margin-top: 18px; }
+  .sc .k-grid p { margin-top: 8px; color: var(--muted); }
+  .sc .k-grid p.menu { color: var(--cream); font-size: 16px; }
+  .sc .k-grid .where { display: block; margin-top: 4px; font: 500 16px var(--display); color: var(--ember); }
+
+  /* gameplay clip */
+  .sc .clip { padding: 50px 0 20px; }
+  .sc .clip h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .sc .clip figure { margin: 26px 0 0; }
+  .sc .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 26px; background: #0E0B26; box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
+  .sc .clip figcaption { margin-top: 12px; color: var(--muted); font-size: 16px; }
+
+  /* playing together */
+  .sc .together { padding: 50px 0 10px; }
+  .sc .together .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .sc .together h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .sc .together p { color: var(--muted); }
+  .sc .together p + p { margin-top: 14px; }
+  .sc .together strong { color: var(--cream); }
+
+  @media (max-width: 860px) {
+    .sc .k-grid { grid-template-columns: 1fr; gap: 36px; }
+    .sc .together .wrap { grid-template-columns: 1fr; gap: 18px; }
+  }
+  @media (max-width: 480px) {
+    .sc .gallery .head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
 </style>
 </head>
 <body class="sc">
@@ -31,44 +69,100 @@
     <span class="status dev">In development</span>
     <h1 style="margin-top:16px">Sous Chef</h1>
     <p class="tag">Cook together. Panic together.</p>
+    <p class="lede">A co-op cooking game for up to four friends. Pick an animal chef and keep four very different kitchens running, from a seaside pier to a neon street in Seoul.</p>
     <div class="stores">
       <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Later on</small><strong>Google Play</strong></span></a>
       <a class="store soon" data-platform="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><small>Later on the</small><strong>App Store</strong></span></a>
       <a class="notify" href="mailto:hello@nooklight.net?subject=Tell%20me%20about%20Sous%20Chef">Email me updates</a>
     </div>
-    <ul class="facts"><li>Co-op for up to 4 players</li><li>Join friends with a 4-letter code</li><li>Or cook solo</li></ul>
+    <ul class="facts"><li>Online co-op for 2 to 4 players</li><li>Join friends with a 4-letter code</li><li>Or run the kitchen solo</li><li>Four kitchens, seven chefs</li></ul>
   </div>
-  <div class="art"><img src="../img/sc/hero.jpg" alt="Animal chefs at work in a neon night-market kitchen" style="object-position:50% 45%"></div>
+  <div class="art"><img src="../img/sc/hero_seoul.jpg" width="1100" height="1264" alt="Animal chefs cooking in a neon night-market kitchen in Seoul, with the NOVA club behind them and the night tram pulling in"></div>
   </div>
 </section>
 
 <section class="plays"><div class="wrap">
   <h2>Too many orders, not enough hands</h2>
   <div class="grid">
-    <div><h3>Chop, fry, plate, serve</h3><p>Every dish takes a few steps, and the tickets keep coming. Split the jobs, pass plates down the line and keep the customers happy.</p></div>
-    <div><h3>Things will catch fire</h3><p>Leave the fryer too long and it goes up, then spreads to the next counter. Someone grab the extinguisher. Someone else, keep cooking.</p></div>
-    <div><h3>Watch out for gulls</h3><p>Leave food on the counter and a gull swoops in to steal it. Shoo it off, or lose the fish.</p></div>
+    <div><h3>Chop, cook, plate, serve</h3><p>Every dish takes a few steps. Chop the fish, fry the chips, stir the pot, roll the gimbap, then get it to the window before the customer gives up waiting.</p></div>
+    <div><h3>Things will catch fire</h3><p>Leave a fryer or a pot on too long and it burns, then catches fire and spreads along the counter. Someone grab the extinguisher. Someone else, keep cooking.</p></div>
+    <div><h3>Rush hour comes on wheels and waves</h3><p>A ferry or a night tram pulls in with a stack of orders and leaves on a timer. On the pier, gulls swoop on anything left out.</p></div>
   </div>
 </div></section>
 
+<section class="kitchens" aria-labelledby="kitchens"><div class="wrap">
+  <h2 id="kitchens">Four kitchens</h2>
+  <p class="intro">Each kitchen has its own menu and its own trouble. Earn a star in one to open the next.</p>
+  <div class="k-grid">
+    <article>
+      <img src="../img/sc/k_saltwind_pier.jpg" width="1200" height="675" alt="A fish and chip kitchen on a sunny wooden pier, with a ferry moored alongside" loading="lazy">
+      <h3>Saltwind Pier</h3><span class="where">A seaside harbour, in the afternoon</span>
+      <p>A fish and chip shack on the pier. Fry for the locals at the window, meet the ferry at the side hatch and shoo the gulls off the counter.</p>
+      <p class="menu">On the menu: chips, and fish and chips.</p>
+    </article>
+    <article>
+      <img src="../img/sc/k_supper_rush.jpg" width="1200" height="675" alt="The same pier kitchen later in the day, with a pot of peas on the island and a ferry waiting" loading="lazy">
+      <h3>Supper Rush</h3><span class="where">The same pier, as the sun goes down</span>
+      <p>Dishes now come in three parts. The peas need a stir, the lemons need chopping, and every ferry order gets wrapped before it leaves.</p>
+      <p class="menu">On the menu: chips and peas, a fish supper and a chippy tea.</p>
+    </article>
+    <article>
+      <img src="../img/sc/k_tea_alley.jpg" width="1200" height="675" alt="A warm café kitchen in a stone lane of Cairo's Khan el-Khalili, with tea glasses and copper pans" loading="lazy">
+      <h3>Tea Alley</h3><span class="where">Khan el-Khalili, Cairo</span>
+      <p>A café lane in the old market. Pour and stir tea in glasses, fry ta'ameya in copper pans, scoop ful and keep the lane fed.</p>
+      <p class="menu">On the menu: shai, mint tea, ta'ameya sandwiches, ful and fitar.</p>
+    </article>
+    <article>
+      <img src="../img/sc/k_seoul.jpg" width="1200" height="675" alt="A neon street kitchen in Seoul at night, with the blue night tram stopped in front" loading="lazy">
+      <h3>Seoul After Hours</h3><span class="where">A neon street in Seoul, after midnight</span>
+      <p>Simmer rice cakes, roll and slice gimbap, glaze the chicken, and have the takeaway orders wrapped when the night tram stops. During service the counters slide into new places, with a chime to warn you first.</p>
+      <p class="menu">On the menu: tteokbokki, gimbap and yangnyeom chicken.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="clip" aria-labelledby="motion"><div class="wrap">
+  <h2 id="motion">See it in motion</h2>
+  <figure>
+    <video id="sc-clip" muted loop playsinline controls preload="none" poster="../img/sc/clip_seoul.jpg" width="1280" height="720" aria-describedby="sc-clip-cap">
+      <source src="../img/sc/clip_seoul.mp4" type="video/mp4">
+    </video>
+    <figcaption id="sc-clip-cap">Seoul After Hours with four cooks: the counters change places and the night tram pulls in. Recorded in the game, no sound. Work in progress.</figcaption>
+  </figure>
+</div></section>
+
 <section class="gallery" aria-labelledby="shots">
-  <div class="wrap head"><h2 id="shots">Screenshots</h2><p class="note">Work in progress. Tap one to see it bigger.</p></div>
+  <div class="wrap head"><h2 id="shots">Screenshots</h2><p class="note">Work in progress, captured in the game. Tap one to see it bigger.</p></div>
   <div class="strip">
-    <button type="button"><img src="../img/sc/01_service.jpg" alt="Dinner service in the Seoul night-market kitchen with orders on the counters" loading="lazy"><span>Dinner service at a neon night market.</span></button>
-    <button type="button"><img src="../img/sc/04_cooking.jpg" alt="Spicy rice cakes bubbling in a pot on the stove" loading="lazy"><span>Rice cakes on the boil. Don't let them burn.</span></button>
-    <button type="button"><img src="../img/sc/02_overview.jpg" alt="The whole kitchen seen from above, with chefs at their stations" loading="lazy"><span>Four chefs, one kitchen.</span></button>
-    <button type="button"><img src="../img/sc/03_night.jpg" alt="The night-market kitchen with plates ready to serve" loading="lazy"><span>Plates up, out the hatch.</span></button>
+    <button type="button"><img src="../img/sc/g_seoul_tram.jpg" width="1600" height="900" alt="Seoul After Hours with the night tram stopped at the platform and four chefs at work" loading="lazy"><span>The night tram is in. Its takeaway orders are due.</span></button>
+    <button type="button"><img src="../img/sc/g_seoul_moving.jpg" width="1600" height="900" alt="The Seoul kitchen after the counters have turned into new positions" loading="lazy"><span>In Seoul the counters move mid-service. Find a new route.</span></button>
+    <button type="button"><img src="../img/sc/g_pier_ferry.jpg" width="1600" height="900" alt="Saltwind Pier with four chefs cooking and the ferry moored at the side hatch" loading="lazy"><span>Saltwind Pier, with the ferry at the side hatch.</span></button>
+    <button type="button"><img src="../img/sc/g_supper.jpg" width="1600" height="900" alt="Supper Rush on the pier, with orders for three-part dishes along the top" loading="lazy"><span>Supper Rush: three-part dishes and a pot of peas.</span></button>
+    <button type="button"><img src="../img/sc/g_tea.jpg" width="1600" height="900" alt="Tea Alley, a café kitchen in Khan el-Khalili with chefs serving tea and ful" loading="lazy"><span>Tea Alley in Khan el-Khalili. Mind the tea glasses.</span></button>
+    <button type="button"><img src="../img/sc/g_chefs.jpg" width="1600" height="900" alt="The chef picker showing Hamada the puffin with his strengths and bio" loading="lazy"><span>Pick your chef. Each one is better at something.</span></button>
+    <button type="button"><img src="../img/sc/g_lobby.jpg" width="1600" height="900" alt="The online lobby showing a four-letter kitchen code and the chefs who have joined" loading="lazy"><span>Share the kitchen code and friends join in.</span></button>
+    <button type="button"><img src="../img/sc/g_kitchens.jpg" width="1600" height="900" alt="The kitchen picker with cards for Saltwind Pier, Supper Rush, Tea Alley and Seoul After Hours" loading="lazy"><span>Pick a kitchen. New ones open as you earn stars.</span></button>
   </div>
 </section>
 
+<section class="together" aria-labelledby="together"><div class="wrap">
+  <h2 id="together">Cook with friends, or on your own</h2>
+  <div>
+    <p><strong>Online co-op.</strong> Host a kitchen and share its four-letter code, or type in a friend's. Two to four players cook together, and quick chat lets you shout Yalla!, Help!, Shukran! or Maalesh! without typing.</p>
+    <p><strong>Solo.</strong> Run the whole kitchen with one chef. Rounds last three and a half to four minutes. Earn up to three stars and beat your best score for every crew size.</p>
+  </div>
+</div></section>
+
 <section class="crew"><div class="wrap">
-  <h2>Meet some of the crew</h2>
+  <h2>Meet the crew</h2>
   <ul>
-    <li><strong>Sharkawy</strong>The shark. Big appetite, bigger opinions. Thinks Hanafi looks delicious.</li>
-    <li><strong>Hanafi</strong>The octopus. Eight arms, still somehow behind on orders.</li>
-    <li><strong>Sabry</strong>The turtle. Slow and steady, mostly slow.</li>
-    <li><strong>Hania</strong>The pelican. Twirls between orders.</li>
-    <li><strong>Metwalli</strong>The walrus. Plays cards every Friday. Loses on purpose.</li>
+    <li><strong>Hamada</strong>The puffin who runs the pier kitchen. Nobody fries like him. Allergic to peanuts, pollen and Metwalli.</li>
+    <li><strong>Hania</strong>The pelican. Her dash never needs a rest. Says she only cooks for the fans.</li>
+    <li><strong>Sabry</strong>The turtle. Slowest chef on the pier, fastest with the extinguisher.</li>
+    <li><strong>Metwalli</strong>The walrus. Hums happily at a sink full of plates. Keep him away from the fryer.</li>
+    <li><strong>Hanafi</strong>The octopus. Eight arms, eight knives, the fastest chopper on the coast. Also the biggest gossip.</li>
+    <li><strong>Fifi</strong>The flamingo. Crosses the kitchen before you finish saying her name. Cooks on one leg.</li>
+    <li><strong>Sharkawy</strong>The shark. The longest dash on the pier. Calls Hanafi delicious, which Hanafi does not find funny.</li>
   </ul>
 </div></section>
 
@@ -85,5 +179,24 @@
   <nav aria-label="Main"><a href="../">All games</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
+<script>
+  // The gameplay clip loads only when it scrolls into view, and plays muted unless the visitor prefers reduced motion
+  // or has paused it.
+  (function () {
+    var v = document.getElementById("sc-clip");
+    if (!v || !("IntersectionObserver" in window)) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var userPaused = false, autoPause = false;
+    v.addEventListener("pause", function () { if (!autoPause) userPaused = true; autoPause = false; });
+    v.addEventListener("play", function () { userPaused = false; });
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (still || userPaused) return;
+        if (e.isIntersecting) { v.play().catch(function () {}); }
+        else if (!v.paused) { autoPause = true; v.pause(); }
+      });
+    }, { threshold: 0.4 }).observe(v);
+  })();
+</script>
 </body>
 </html>
