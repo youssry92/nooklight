@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Join my Hide &amp; Seek room · Nooklight</title>
+<meta name="description" content="You're invited to a Hide & Seek room. Tap to join from your phone.">
+<meta property="og:title" content="Join my Hide & Seek room!">
+<meta property="og:description" content="Hide as anything. Or be Mom and find them all. Tap to join.">
+<meta property="og:image" content="https://nooklight.net/img/hs/hero.jpg">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+  .invite { padding: 60px 0 90px; text-align: center; background: radial-gradient(ellipse at 50% 100%, rgba(255,181,71,.22), transparent 60%); }
+  .invite h1 { font-size: clamp(38px, 6vw, 68px); }
+  .invite .lede { margin: 16px auto 0; color: var(--muted); max-width: 34ch; font-size: 20px; }
+  .code { display: inline-block; margin-top: 30px; padding: 14px 30px 14px 42px; border-radius: 22px; background: var(--dusk); border: 3px solid rgba(255,243,220,.18);
+          font: 600 clamp(44px, 10vw, 76px)/1 var(--display); letter-spacing: .22em; color: var(--lamp); }
+  .code small { display: block; font: 400 14px var(--body); letter-spacing: .12em; color: var(--muted); margin-bottom: 8px; margin-left: -12px; }
+  .invite .stores { justify-content: center; }
+  .open { display: inline-flex; align-items: center; justify-content: center; min-width: 260px; padding: 18px 30px; border-radius: 18px; border: 0;
+          background: var(--lamp); color: var(--night); text-decoration: none; font: 600 24px var(--display); cursor: pointer; }
+  .open:hover { background: var(--cream); }
+  .copy { background: none; border: 0; color: var(--lamp); font: 16px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .steps { margin: 34px auto 0; max-width: 36ch; text-align: left; color: var(--muted); font-size: 17px; }
+  .steps li + li { margin-top: 6px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b>light</b></span></a>
+  <nav aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="../sous-chef/">Sous Chef</a></nav>
+</div></header>
+
+<main class="invite"><div class="wrap">
+  <section id="ok" hidden>
+    <span class="status">Hide &amp; Seek: Kids vs Mom</span>
+    <h1 style="margin-top:16px">You're invited to a room!</h1>
+    <p class="lede">Hide as anything, or be Mom and find everyone. Your friend is waiting.</p>
+    <div class="code" aria-live="polite"><small>ROOM CODE</small><span id="code"></span></div>
+
+    <div class="stores" id="actions">
+      <a class="open" id="open" href="#">Join in the game</a>
+    </div>
+    <div class="stores">
+      <a class="store" data-platform="android" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Don't have it? Get it on</small><strong>Google Play</strong></span></a>
+      <a class="store soon" data-platform="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><small>Later on the</small><strong>App Store</strong></span></a>
+      <button type="button" class="copy" id="copy">Copy the code</button>
+    </div>
+    <ol class="steps" id="desktop" hidden>
+      <li>Open this link on your phone, or install Hide &amp; Seek.</li>
+      <li>Tap <b>Friends</b>, then type the code under <b>Join a room</b>.</li>
+    </ol>
+  </section>
+
+  <section id="bad" hidden>
+    <h1>This invite is missing its code</h1>
+    <p class="lede">Ask your friend to send the invite again, or type their room code in the game under Friends.</p>
+    <div class="stores"><a class="open" href="../hide-and-seek/">About Hide &amp; Seek</a></div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
+  <nav aria-label="Legal"><a href="../privacy.html">Privacy policy</a></nav>
+</div></footer>
+
+<script>
+// Invite links look like https://nooklight.net/hideseek/?r=CODE. With the game installed on Android the link opens
+// the game directly (App Links), so this page is mostly seen by people who don't have it yet.
+(function () {
+  var PKG = "com.hideseek.game";
+  var params = new URLSearchParams(location.search);
+  var code = (params.get("r") || location.hash.replace("#", "") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length < 4 || code.length > 8) { document.getElementById("bad").hidden = false; return; }
+  document.getElementById("ok").hidden = false;
+  document.getElementById("code").textContent = code;
+
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  document.querySelectorAll(".stores").forEach(function (s) { s.dataset.device = android ? "android" : ios ? "ios" : "desktop"; });
+
+  // Google Play keeps the referrer for the install, so the game joins this room on its first launch.
+  var play = "https://play.google.com/store/apps/details?id=" + PKG + "&referrer=" + encodeURIComponent("room=" + code + "&utm_source=invite&utm_medium=link");
+  document.getElementById("play").href = play;
+
+  var open = document.getElementById("open");
+  if (android) {
+    // Opens the game if it's installed; otherwise Chrome goes to Google Play with the referrer.
+    open.href = "intent://join/" + code + "#Intent;scheme=hideseek;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  } else if (ios) {
+    open.href = "hideseek://join/" + code;
+  } else {
+    document.getElementById("actions").hidden = true;
+    document.getElementById("desktop").hidden = false;
+  }
+
+  document.querySelectorAll(".store.soon").forEach(function (b) { b.setAttribute("aria-disabled", "true"); b.addEventListener("click", function (e) { e.preventDefault(); }); });
+  var copy = document.getElementById("copy");
+  copy.addEventListener("click", function () {
+    var done = function () { copy.textContent = "Code copied!"; };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, done); else done();
+  });
+})();
+</script>
+</body>
+</html>
