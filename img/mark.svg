@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512">
+  <defs>
+    <radialGradient id="glowm" cx="100" cy="182" r="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF3DC"/>
+      <stop offset="0.18" stop-color="#FFB547"/>
+      <stop offset="0.42" stop-color="#FF7A6B"/>
+      <stop offset="0.70" stop-color="#4A3A8F"/>
+      <stop offset="1" stop-color="#16123A"/>
+    </radialGradient>
+    <radialGradient id="spillm" cx="100" cy="176" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB547" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFB547" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="176" rx="78" ry="16" fill="url(#spillm)"/>
+  <path d="M46 172 V96 A54 54 0 0 1 154 96 V172 Z" fill="url(#glowm)" stroke="#FFF3DC" stroke-width="7" stroke-linejoin="round"/>
+  <g>
+    <ellipse cx="82" cy="104" rx="12.5" ry="15" fill="#FFF3DC"/>
+    <ellipse cx="118" cy="104" rx="12.5" ry="15" fill="#FFF3DC"/>
+    <circle cx="87" cy="107" r="6.5" fill="#16123A"/>
+    <circle cx="123" cy="107" r="6.5" fill="#16123A"/>
+    <circle cx="89" cy="104" r="2" fill="#FFF3DC"/>
+    <circle cx="125" cy="104" r="2" fill="#FFF3DC"/>
+  </g>
+  <path d="M168 26 a18 18 0 1 0 12 30 a14 14 0 1 1 -12 -30 Z" fill="#FFB547"/>
+  <line x1="34" y1="174" x2="166" y2="174" stroke="#FFF3DC" stroke-width="7" stroke-linecap="round"/>
+</svg>
