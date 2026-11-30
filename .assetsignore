@@ -5,3 +5,5 @@ wrangler.jsonc
 CNAME
 .nojekyll
 README.md
+.wrangler
+node_modules
