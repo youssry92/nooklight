@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Nooklight</title>
+<meta name="description" content="Questions, feedback or press? Email Nooklight at hello@nooklight.net.">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+  .contact { padding: 70px 0 110px; text-align: center; background: radial-gradient(closest-side, rgba(255,181,71,.14), transparent) 50% 70% / 100% 90% no-repeat; }
+  .contact h1 { font-size: clamp(42px, 6vw, 72px); }
+  .contact .lede { margin: 16px auto 0; max-width: 36ch; color: var(--muted); font-size: 20px; }
+  .mail { display: inline-block; margin-top: 36px; padding: 18px 34px; border-radius: 22px; background: var(--dusk); border: 3px solid rgba(255,243,220,.18);
+          font: 600 clamp(26px, 5vw, 42px) var(--display); color: var(--cream); user-select: all; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; padding: 14px 24px; border-radius: 16px; border: 2px solid var(--cream);
+         background: var(--cream); color: var(--night); font: 600 20px var(--display); text-decoration: none; cursor: pointer; }
+  .actions .btn.ghost { background: transparent; color: #FFF3DC; border-color: rgba(255,243,220,.35); }
+  .actions .btn:hover { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+  .copied { min-height: 26px; margin-top: 14px; color: var(--lamp); font-size: 16px; }
+  .topics { margin: 46px auto 0; max-width: 560px; text-align: left; color: var(--muted); }
+  .topics li + li { margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b>light</b></span></a>
+  <nav aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="../sous-chef/">Sous Chef</a><a class="hide-sm" href="./" aria-current="page">Contact</a></nav>
+</div></header>
+<main class="contact"><div class="wrap">
+  <h1>Say hi</h1>
+  <p class="lede">Questions, bug reports, ideas for the next game, or press? We read every email.</p>
+  <div class="mail" id="addr">hello@nooklight.net</div>
+  <div class="actions">
+    <button class="btn" type="button" id="copy">Copy email address</button>
+    <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net" target="_blank" rel="noopener">Write in Gmail</a>
+    <a class="btn ghost" href="mailto:hello@nooklight.net">Open my email app</a>
+  </div>
+  <p class="copied" id="copied" role="status" aria-live="polite"></p>
+  <ul class="topics">
+    <li>Something broken? Tell us your phone model and what happened.</li>
+    <li>Want to know when a game comes out? Just say which one.</li>
+    <li>Privacy questions: see the <a href="../privacy.html">Hide &amp; Seek privacy policy</a>.</li>
+  </ul>
+</div></main>
+<footer><div class="wrap">
+  <span>© 2026 Nooklight</span>
+  <nav aria-label="Main"><a href="../">All games</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var done = function () { document.getElementById("copied").textContent = "Copied hello@nooklight.net"; };
+    if (navigator.clipboard) navigator.clipboard.writeText("hello@nooklight.net").then(done, function () { document.getElementById("copied").textContent = "Select the address above and copy it"; });
+    else document.getElementById("copied").textContent = "Select the address above and copy it";
+  });
+</script>
+</body>
+</html>
