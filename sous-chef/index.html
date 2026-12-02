@@ -46,17 +46,7 @@
   .sc .together p { color: var(--muted); }
   .sc .together p + p { margin-top: 14px; }
   .sc .together strong { color: var(--cream); }
-
-  /* email sign-up: works without a mail app (copy the address or write in Gmail) */
   .sc .cta:focus { outline: none; }
-  .sc .sc-mail { display: inline-block; margin-top: 26px; padding: 14px 28px; border-radius: 20px; background: var(--dusk); border: 3px solid rgba(255,243,220,.18);
-                 font: 600 clamp(24px, 4.4vw, 36px) var(--display); color: var(--cream); user-select: all; }
-  .sc .sc-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 22px; }
-  .sc .sc-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; padding: 14px 24px; border-radius: 16px; border: 2px solid var(--cream);
-                background: var(--cream); color: var(--night); font: 600 20px var(--display); text-decoration: none; cursor: pointer; }
-  .sc .sc-btn.ghost { background: transparent; color: var(--cream); border-color: rgba(255,243,220,.35); }
-  .sc .sc-btn:hover { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
-  .sc .sc-copied { min-height: 26px; margin-top: 14px; color: var(--lamp); font-size: 16px; }
 
   @media (max-width: 860px) {
     .sc .k-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -70,7 +60,7 @@
 <body class="sc">
 <header class="top" style="position:absolute;left:0;right:0"><div class="wrap">
   <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b style="color:#FFB547">light</b></span></a>
-  <nav aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="./" aria-current="page">Sous Chef</a><a class="hide-sm" href="../contact/">Contact</a></nav>
+  <nav aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="./" aria-current="page">Sous Chef</a><a class="hide-sm" href="../news/">News</a><a class="hide-sm" href="../contact/">Contact</a></nav>
 </div></header>
 
 <main>
@@ -181,39 +171,36 @@
 
 <section class="cta" id="updates" tabindex="-1"><div class="wrap">
   <h2>Want a seat at the counter?</h2>
-  <p>Sous Chef is still cooking. Email us and we'll tell you when you can play.</p>
-  <p class="sc-mail" id="sc-addr">hello@nooklight.net</p>
-  <div class="sc-actions">
-    <button class="sc-btn" type="button" id="sc-copy">Copy email address</button>
-    <a class="sc-btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net&amp;su=Tell%20me%20about%20Sous%20Chef" target="_blank" rel="noopener">Write in Gmail</a>
-    <a class="sc-btn ghost" href="mailto:hello@nooklight.net?subject=Tell%20me%20about%20Sous%20Chef">Open my email app</a>
+  <p>Sous Chef is still cooking. Leave your email and we'll tell you when you can play.</p>
+  <form class="signup" method="post" action="https://app.kit.com/forms/10274997/subscriptions" data-game="sous-chef">
+    <label class="lead" for="sc-email">Email address</label>
+    <div class="row">
+      <input id="sc-email" type="email" name="email_address" autocomplete="email" placeholder="you@example.com" required>
+      <button class="go" type="submit">Sign me up</button>
+    </div>
+    <p class="fine">News about Sous Chef only, about one email a month at most. We'll ask you to confirm first. Unsubscribe anytime. <a href="../privacy/#newsletter">How we use your email</a></p>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="alt-mail">
+    <p>Or email us at <strong>hello@nooklight.net</strong></p>
+    <div class="alt-actions">
+      <button type="button" data-copy-mail>Copy email address</button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net&amp;su=Tell%20me%20about%20Sous%20Chef" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="mailto:hello@nooklight.net?subject=Tell%20me%20about%20Sous%20Chef">Open my email app</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
   </div>
-  <p class="sc-copied" id="sc-copied" role="status" aria-live="polite"></p>
 </div></section>
 </main>
 
 <dialog class="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img src="" alt=""></dialog>
 <footer><div class="wrap">
   <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
-  <nav aria-label="Main"><a href="../">All games</a></nav>
+  <nav aria-label="Footer"><a href="../">All games</a><a class="hide-sm" href="../news/">News</a><a href="../privacy/">Privacy</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
+<script src="../js/signup.js"></script>
 <script>
-  // Copy the email address (a mailto link alone does nothing on computers without a mail app).
-  document.getElementById("sc-copy").addEventListener("click", function () {
-    var out = document.getElementById("sc-copied");
-    var fallback = function () {
-      var r = document.createRange(); r.selectNodeContents(document.getElementById("sc-addr"));
-      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      out.textContent = "The address is selected. Press Ctrl+C or Cmd+C to copy it.";
-    };
-    if (navigator.clipboard) navigator.clipboard.writeText("hello@nooklight.net").then(function () { out.textContent = "Copied hello@nooklight.net"; }, fallback);
-    else fallback();
-  });
-  // "Email me updates" scrolls to the email section; move keyboard focus there too.
-  document.querySelector('a.notify[href="#updates"]').addEventListener("click", function () {
-    setTimeout(function () { document.getElementById("updates").focus({ preventScroll: true }); }, 0);
-  });
   // The gameplay clip loads only when it scrolls into view, and plays muted unless the visitor prefers reduced motion
   // or has paused it.
   (function () {

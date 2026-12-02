@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Nooklight news</title>
+    <link>https://nooklight.net/news/</link>
+    <atom:link href="https://nooklight.net/news/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>News from Nooklight about Hide &amp; Seek: Kids vs Mom and Sous Chef.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Friends rooms in Hide &amp; Seek: how they work so far</title>
+      <link>https://nooklight.net/news/posts/hide-and-seek-friends-rooms.html</link>
+      <guid isPermaLink="true">https://nooklight.net/news/posts/hide-and-seek-friends-rooms.html</guid>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <category>hide-and-seek</category>
+      <description>A work-in-progress look at inviting friends to Hide &amp; Seek with a short code, and what happens when someone drops out.</description>
+    </item>
+    <item>
+      <title>Sous Chef: four kitchens in the current build</title>
+      <link>https://nooklight.net/news/posts/sous-chef-four-kitchens.html</link>
+      <guid isPermaLink="true">https://nooklight.net/news/posts/sous-chef-four-kitchens.html</guid>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <category>sous-chef</category>
+      <description>A work-in-progress tour of the four kitchens in Sous Chef, from a seaside pier to a neon street in Seoul.</description>
+    </item>
+  </channel>
+</rss>

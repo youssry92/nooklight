@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends rooms in Hide &amp; Seek: how they work so far · Nooklight</title>
+<meta name="description" content="A work-in-progress look at inviting friends to Hide &amp; Seek with a short code, and what happens when someone drops out.">
+<meta name="nooklight:game" content="hide-and-seek">
+<meta property="og:title" content="Friends rooms in Hide &amp; Seek: how they work so far">
+<meta property="og:description" content="A work-in-progress look at inviting friends to Hide &amp; Seek with a short code, and what happens when someone drops out.">
+<meta property="og:image" content="https://nooklight.net/img/hs/01_lobby.jpg">
+<link rel="icon" href="../../img/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Nooklight news" href="https://nooklight.net/news/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<style>
+  .news { padding: 60px 0 100px; }
+  .news h1 { font-size: clamp(40px, 5.6vw, 68px); }
+  .news .lede { margin-top: 14px; max-width: 40ch; color: var(--muted); font-size: 20px; }
+  .posts { list-style: none; padding: 0; margin: 46px 0 0; display: grid; gap: 40px; }
+  .posts li { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; }
+  .posts img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; box-shadow: 0 20px 44px -24px rgba(0,0,0,.7); }
+  .posts h2 { font-size: 28px; }
+  .posts h2 a { color: var(--cream); text-decoration: none; }
+  .posts h2 a:hover { color: var(--lamp); }
+  .posts .meta { margin-top: 6px; color: var(--muted); font-size: 16px; }
+  .posts p.sum { margin-top: 8px; color: var(--muted); }
+  .post { padding: 60px 0 100px; }
+  .post .wrap { max-width: 760px; }
+  .post .meta { color: var(--muted); font-size: 16px; }
+  .post h1 { font-size: clamp(36px, 5vw, 56px); margin-top: 10px; }
+  .post figure { margin: 30px 0 0; }
+  .post figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.7); }
+  .post figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
+  .post p { margin-top: 20px; }
+  .post .back { display: inline-block; margin-top: 34px; font: 600 19px var(--display); }
+  @media (max-width: 700px) { .posts li { grid-template-columns: 1fr; gap: 14px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../img/mark.svg" alt=""><span>nook<b>light</b></span></a>
+  <nav aria-label="Main"><a href="../../hide-and-seek/">Hide &amp; Seek</a><a href="../../sous-chef/">Sous Chef</a><a class="hide-sm" href="../../news/" aria-current="page">News</a><a class="hide-sm" href="../../contact/">Contact</a></nav>
+</div></header>
+
+<main class="post"><div class="wrap">
+  <p class="meta"><time datetime="2026-12-02">2 December 2026</time>, Hide &amp; Seek: Kids vs Mom</p>
+  <h1>Friends rooms in Hide &amp; Seek: how they work so far</h1>
+  <figure><img src="../../img/hs/01_lobby.jpg" alt="The Hide &amp; Seek home screen, with a kid wearing a hat and the buttons for offline play, Quick Play and inviting friends" width="1200" height="675" loading="lazy"><figcaption>The home screen in the current build. Work in progress.</figcaption></figure>
+  <p>Hide &amp; Seek: Kids vs Mom can be played online with friends, and the current build already does it with a short room code. One person makes a room, shares the code, and up to three friends join from their own phones.</p>
+  <p>Empty spots in the room are filled with bots, so a game of two or three people still has a full house to hide in. If a player leaves mid-game, a bot takes over their spot, and the game keeps going even if the person who made the room drops out.</p>
+  <p>This is still a work in progress. We are testing rooms on real phones and over mobile data, and we will keep fixing what breaks. The game is not out yet: it is coming soon to Google Play.</p>
+  <a class="back" href="../../hide-and-seek/">Back to Hide &amp; Seek: Kids vs Mom</a>
+</div></main>
+<footer><div class="wrap">
+  <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
+  <nav aria-label="Footer"><a href="../../">All games</a><a class="hide-sm" href="../../news/">News</a><a href="../../news/feed.xml">RSS feed</a><a href="../../privacy/">Privacy</a></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# When a new news post is pushed to main, create a DRAFT email in Kit for that game's subscribers.
+# Nothing is sent: open Kit > Broadcasts, read the draft, then schedule or send it yourself.
+#
+# One-time setup (repo Settings > Secrets and variables > Actions):
+#   Secret   KIT_API_KEY               Kit API key (Kit > Settings > Developer)
+#   Variable KIT_SEGMENT_SOUS_CHEF     numeric id of the Kit segment "Sous Chef" (subscribed via the Sous Chef form)
+#   Variable KIT_SEGMENT_HIDE_SEEK     numeric id of the Kit segment "Hide and Seek"
+name: News post to Kit draft
+on:
+  push:
+    branches: [main]
+    paths: ["news/posts/*.html"]
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Post file to draft, e.g. news/posts/my-post.html"
+        required: true
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Find new posts
+        id: find
+        run: |
+          if [ -n "${{ github.event.inputs.post }}" ]; then
+            echo "${{ github.event.inputs.post }}" > new_posts.txt
+          else
+            git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'news/posts/*.html' > new_posts.txt || true
+          fi
+          cat new_posts.txt
+      - name: Create Kit drafts
+        env:
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          SEG_SOUS_CHEF: ${{ vars.KIT_SEGMENT_SOUS_CHEF }}
+          SEG_HIDE_SEEK: ${{ vars.KIT_SEGMENT_HIDE_SEEK }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re, sys, urllib.request
+          segs = {"sous-chef": os.environ.get("SEG_SOUS_CHEF"), "hide-and-seek": os.environ.get("SEG_HIDE_SEEK")}
+          for path in [l.strip() for l in open("new_posts.txt") if l.strip()]:
+              src = open(path, encoding="utf-8").read()
+              get = lambda pat: html.unescape(re.search(pat, src, re.S).group(1).strip())
+              title = get(r"<h1>(.*?)</h1>")
+              desc = get(r'<meta name="description" content="(.*?)"')
+              game = get(r'<meta name="nooklight:game" content="(.*?)"')
+              seg = segs.get(game)
+              if not seg or not seg.isdigit():
+                  sys.exit(f"{path}: no Kit segment variable for game '{game}'. Not creating a draft (it could reach the wrong people).")
+              url = "https://nooklight.net/" + path
+              img = re.search(r'<img src="\.\./\.\./(img/[^"]+)" alt="(.*?)"', src, re.S)
+              body = f"<h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p>"
+              if img:
+                  body += f'<p><img src="https://nooklight.net/{img.group(1)}" alt="{img.group(2)}" width="560" style="max-width:100%;height:auto"></p>'
+              body += f'<p><a href="{url}">Read the full post on nooklight.net</a></p>'
+              payload = {"subject": title, "preview_text": desc, "description": f"Draft from {path}", "content": body,
+                         "public": False, "send_at": None,
+                         "subscriber_filter": [{"all": [{"type": "segment", "ids": [int(seg)]}]}]}
+              req = urllib.request.Request("https://api.kit.com/v4/broadcasts", data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json", "X-Kit-Api-Key": os.environ["KIT_API_KEY"]}, method="POST")
+              with urllib.request.urlopen(req) as r:
+                  print(path, "-> draft created, HTTP", r.status)
+          PY
