@@ -51,7 +51,7 @@ jobs:
               if not seg or not seg.isdigit():
                   sys.exit(f"{path}: no Kit segment variable for game '{game}'. Not creating a draft (it could reach the wrong people).")
               url = "https://nooklight.net/" + path[:-5]  # Cloudflare serves posts without .html
-              img = re.search(r'<img src="\.\./\.\./(img/[^"]+)" alt="(.*?)"', src, re.S)
+              img = re.search(r'<figure><img src="\.\./\.\./(img/[^"]+)" alt="(.*?)"', src, re.S)
               body = f"<h1>{html.escape(title)}</h1><p>{html.escape(desc)}</p>"
               if img:
                   body += f'<p><img src="https://nooklight.net/{img.group(1)}" alt="{img.group(2)}" width="560" style="max-width:100%;height:auto"></p>'
