@@ -1,10 +1,17 @@
 {
-  // Cloudflare serves this folder as a static site (nooklight.net). Deploys on every push to main.
+  // Cloudflare serves this folder as a static site (nooklight.net) and runs worker/index.js for /api/contact.
+  // Deploys on every push to main.
   "name": "nooklight",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-30",
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "run_worker_first": ["/api/*"]
+  },
+  // Sends contact-form messages through Email Routing. The recipient is the CONTACT_TO secret (a verified Email Routing
+  // destination address), set in the Cloudflare dashboard under the Worker's Variables and Secrets.
+  "send_email": [{ "name": "MAIL" }]
 }

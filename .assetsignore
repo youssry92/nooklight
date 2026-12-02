@@ -7,3 +7,6 @@ CNAME
 README.md
 .wrangler
 node_modules
+worker
+.dev.vars
+.gitignore
