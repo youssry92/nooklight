@@ -1,17 +1,18 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hide &amp; Seek: Kids vs Mom · Nooklight</title>
 <meta name="description" content="Hide as toys and furniture, sneak past Mom, or play Mom and find them all. Up to 4 players, online or offline.">
 <meta property="og:title" content="Hide & Seek: Kids vs Mom">
 <meta property="og:description" content="Hide as anything. Or be Mom and find them all.">
-<meta property="og:image" content="https://nooklight.net/img/hs/hero.jpg">
-<link rel="icon" href="../img/icon.png">
+<meta property="og:image" content="https://nooklight.net/img/hs/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#16123A"><meta property="og:type" content="website"><meta property="og:url" content="https://nooklight.net/hide-and-seek/"><meta property="og:site_name" content="Nooklight"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://nooklight.net/hide-and-seek/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hide & Seek: Kids vs Mom","url":"https://nooklight.net/hide-and-seek/","image":"https://nooklight.net/img/hs/og.jpg","description":"Hide as toys and furniture, sneak past Mom, or play Mom and find them all. Up to 4 players, online or offline.","genre":"Party","gamePlatform":"Android","applicationCategory":"Game","playMode":["MultiPlayer","SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"publisher":{"@type":"Organization","name":"Nooklight","url":"https://nooklight.net/"}}</script>
 <style>
   #updates:focus { outline: none; }
 </style>
@@ -19,7 +20,7 @@
 <body>
 <header class="top" style="position:absolute;left:0;right:0"><div class="wrap">
   <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b>light</b></span></a>
-  <nav aria-label="Main"><a href="./" aria-current="page">Hide &amp; Seek</a><a href="../sous-chef/">Sous Chef</a><a class="hide-sm" href="../news/">News</a><a class="hide-sm" href="../contact/">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button><nav id="nav-main" aria-label="Main"><a href="./" aria-current="page">Hide &amp; Seek</a><a href="../sous-chef/">Sous Chef</a><a href="../news/">News</a><a href="../contact/">Contact</a></nav>
 </div></header>
 
 <main>
@@ -39,6 +40,21 @@
   <div class="art"><img src="../img/hs/poster.jpg" alt="The girl in the polka-dot bandana tiptoeing down the hallway, finger on her lips, while Mom's shadow searches behind her" style="object-position:50% 40%;transform:none"></div>
   </div>
 </section>
+
+<section class="parents" aria-labelledby="parents-h"><div class="wrap"><div class="box">
+  <div>
+    <h2 id="parents-h">For parents</h2>
+    <p class="lead">What the game does and doesn't do, in plain words.</p>
+  </div>
+  <ul>
+    <li><b>No chat.</b> <span>Players can't type to each other. Friends can only send a game invite with a room code.</span></li>
+    <li><b>No ads, no tracking.</b> <span>The game has no ads and no analytics.</span></li>
+    <li><b>No account needed.</b> <span>Signing in is optional and only saves progress across phones.</span></li>
+    <li><b>Friends by private code.</b> <span>Nobody can find your child by name. Display names are filtered for rude words, links and contact details.</span></li>
+    <li><b>Delete anytime.</b> <span>Settings in the game removes your child's data, or you can ask us by email.</span></li>
+  </ul>
+  <p class="more-links"><a href="../privacy.html">Read the game's privacy policy</a><a href="../hideseek/delete/">How to delete your data</a></p>
+</div></div></section>
 
 <section class="plays"><div class="wrap">
   <h2>One house, two ways to play</h2>
@@ -103,7 +119,7 @@
 <dialog class="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img src="" alt=""></dialog>
 <footer><div class="wrap">
   <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
-  <nav aria-label="Footer"><a class="hide-sm" href="../news/">News</a><a href="../privacy-policy/">Privacy</a><a href="../privacy.html">App privacy policy</a><a href="../hideseek/delete/">Delete your data</a></nav>
+  <nav aria-label="Footer"><a href="../news/">News</a><a href="../contact/">Contact</a><a href="../press/">Press</a><a href="../privacy-policy/">Privacy</a><a href="../privacy.html">App privacy policy</a><a href="../hideseek/delete/">Delete your data</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
 <script src="../js/signup.js"></script>

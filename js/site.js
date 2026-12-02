@@ -6,6 +6,14 @@
   var android = /Android/i.test(ua);
   var device = android ? "android" : ios ? "ios" : "desktop";
   document.querySelectorAll(".stores").forEach(function (s) { s.dataset.device = device; });
+  // Phone menu: the button opens the four links; Escape or a tap outside closes it.
+  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav-main");
+  if (btn && nav) {
+    var setOpen = function (open) { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false); });
+  }
   document.querySelectorAll(".store.soon").forEach(function (b) { b.setAttribute("aria-disabled", "true"); b.addEventListener("click", function (e) { e.preventDefault(); }); });
 
   // Screenshot gallery: open a bigger view.

@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nooklight: games for everyone on the couch</title>
 <meta name="description" content="Nooklight makes small, silly mobile games you play together: Hide & Seek: Kids vs Mom and Sous Chef.">
 <meta property="og:title" content="Nooklight">
 <meta property="og:description" content="Small, silly mobile games you play together.">
-<meta property="og:image" content="https://nooklight.net/img/hs/hero.jpg">
-<link rel="icon" href="img/icon.png">
+<meta property="og:image" content="https://nooklight.net/img/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#16123A"><meta property="og:type" content="website"><meta property="og:url" content="https://nooklight.net/"><meta property="og:site_name" content="Nooklight"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://nooklight.net/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nooklight","url":"https://nooklight.net/","logo":"https://nooklight.net/img/icon-512.png","description":"Nooklight makes small, silly mobile games you play together."}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/mark.svg" alt=""><span>nook<b>light</b></span></a>
-  <nav aria-label="Main"><a href="hide-and-seek/">Hide &amp; Seek</a><a href="sous-chef/">Sous Chef</a><a class="hide-sm" href="news/">News</a><a class="hide-sm" href="contact/">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button><nav id="nav-main" aria-label="Main"><a href="hide-and-seek/">Hide &amp; Seek</a><a href="sous-chef/">Sous Chef</a><a href="news/">News</a><a href="contact/">Contact</a></nav>
 </div></header>
 
 <main>
@@ -32,13 +33,13 @@
         <span class="frame"><img src="img/hs/02_hide.jpg" alt="A kid sneaking down the hallway of a toy-filled house" style="object-position:50% 50%"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span>
         <span class="sill"></span><span class="spill"></span>
         <span class="name">Hide &amp; Seek: Kids vs Mom</span>
-        <span class="what">Hide as a lamp. Or be Mom.</span>
+        <span class="what">Hide as a lamp. Or be Mom.</span><span class="state">Coming soon</span>
       </a>
       <a class="door" href="sous-chef/">
         <span class="frame"><img src="img/sc/key_door.jpg" alt="Hamada the puffin and the Sous Chef crew cooking fish and chips on a sunny pier" style="object-position:50% 50%;transform-origin:50% 62%"><span class="eyes" aria-hidden="true"><i></i><i></i></span></span>
         <span class="sill"></span><span class="spill"></span>
         <span class="name">Sous Chef</span>
-        <span class="what">Cook together. Panic together.</span>
+        <span class="what">Cook together. Panic together.</span><span class="state dev">In development</span>
       </a>
     </div>
   </div>
@@ -54,7 +55,7 @@
       <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></a>
       <a class="store soon" data-platform="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><small>Later on the</small><strong>App Store</strong></span></a>
     </div>
-    <a class="more" href="hide-and-seek/">See the game</a>
+    <div class="links"><a class="more" href="hide-and-seek/">See the game</a><a class="notify" href="hide-and-seek/#updates">Email me when it's out</a></div>
   </div>
 </div></section>
 
@@ -64,14 +65,14 @@
     <span class="status dev">In development</span>
     <h2 id="sc-title">Sous Chef</h2>
     <p class="pitch">Run a busy kitchen with up to three friends and a crew of animal chefs. Chop, fry, plate and serve, shoo the gulls off your fish, and grab the extinguisher before the fryer goes up.</p>
-    <a class="more" href="sous-chef/">See the game</a>
+    <div class="links"><a class="more" href="sous-chef/">See the game</a><a class="notify" href="sous-chef/#updates">Email me about Sous Chef</a></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <span>© 2026 Nooklight. Say hi at <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
-  <nav aria-label="Footer"><a class="hide-sm" href="news/">News</a><a href="privacy-policy/">Privacy</a></nav>
+  <nav aria-label="Footer"><a href="news/">News</a><a href="contact/">Contact</a><a href="press/">Press</a><a href="privacy-policy/">Privacy</a></nav>
 </div></footer>
 <script src="js/site.js"></script>
 </body>

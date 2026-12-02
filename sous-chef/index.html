@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className+=" js"</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sous Chef · Nooklight</title>
@@ -8,10 +8,11 @@
 <meta property="og:title" content="Sous Chef">
 <meta property="og:description" content="Cook together. Panic together. A co-op cooking game for up to 4 friends, in development.">
 <meta property="og:image" content="https://nooklight.net/img/sc/og.jpg">
-<link rel="icon" href="../img/icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#16123A"><meta property="og:type" content="website"><meta property="og:url" content="https://nooklight.net/sous-chef/"><meta property="og:site_name" content="Nooklight"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://nooklight.net/sous-chef/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sous Chef","url":"https://nooklight.net/sous-chef/","image":"https://nooklight.net/img/sc/og.jpg","description":"A co-op cooking game for up to 4 friends, with seven animal chefs and four kitchens. In development.","genre":"Cooking","playMode":["CoOp","SinglePlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"publisher":{"@type":"Organization","name":"Nooklight","url":"https://nooklight.net/"}}</script>
 <style>
   /* Sous Chef's own neon-kitchen accents inside the Nooklight frame */
   .sc { --lamp: #FF5FD2; --ember: #36E0D0; }
@@ -60,7 +61,7 @@
 <body class="sc">
 <header class="top" style="position:absolute;left:0;right:0"><div class="wrap">
   <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b style="color:#FFB547">light</b></span></a>
-  <nav aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="./" aria-current="page">Sous Chef</a><a class="hide-sm" href="../news/">News</a><a class="hide-sm" href="../contact/">Contact</a></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button><nav id="nav-main" aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="./" aria-current="page">Sous Chef</a><a href="../news/">News</a><a href="../contact/">Contact</a></nav>
 </div></header>
 
 <main>
@@ -81,6 +82,8 @@
   <div class="art"><img src="../img/sc/key_hero.jpg" width="1100" height="1265" alt="The game's loading-screen art: Hamada the puffin, Hania the pelican, Sabry the turtle and Sharkawy the shark mid-panic in a fish and chip kitchen on a sunny pier"></div>
   </div>
 </section>
+
+<nav class="jump" aria-label="On this page"><div class="wrap"><a href="#kitchens">Four kitchens</a><a href="#motion">See it in motion</a><a href="#shots">Screenshots</a><a href="#crew">Meet the crew</a><a href="#updates">Get updates</a></div></nav>
 
 <section class="plays"><div class="wrap">
   <h2>Too many orders, not enough hands</h2>
@@ -156,8 +159,8 @@
   </div>
 </div></section>
 
-<section class="crew"><div class="wrap">
-  <h2>Meet the crew</h2>
+<section class="crew" id="crew" aria-labelledby="crew-h"><div class="wrap">
+  <h2 id="crew-h">Meet the crew</h2>
   <ul>
     <li><strong>Hamada</strong>The puffin who runs the pier kitchen. Nobody fries like him. Allergic to peanuts, pollen and Metwalli.</li>
     <li><strong>Hania</strong>The pelican. Her dash never needs a rest. Says she only cooks for the fans.</li>
@@ -196,7 +199,7 @@
 <dialog class="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">×</button><img src="" alt=""></dialog>
 <footer><div class="wrap">
   <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
-  <nav aria-label="Footer"><a href="../">All games</a><a class="hide-sm" href="../news/">News</a><a href="../privacy-policy/">Privacy</a></nav>
+  <nav aria-label="Footer"><a href="../">All games</a><a href="../news/">News</a><a href="../contact/">Contact</a><a href="../press/">Press</a><a href="../privacy-policy/">Privacy</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
 <script src="../js/signup.js"></script>
