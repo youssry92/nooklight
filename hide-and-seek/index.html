@@ -12,6 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
+<style>
+  /* email sign-up: works without a mail app (copy the address or write in Gmail) */
+  #updates:focus { outline: none; }
+  .hs-mail { display: inline-block; margin-top: 30px; padding: 14px 28px; border-radius: 20px; background: var(--dusk); border: 3px solid rgba(255,243,220,.18);
+             font: 600 clamp(24px, 4.4vw, 36px) var(--display); color: var(--cream); user-select: all; }
+  .hs-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 22px; }
+  .hs-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; padding: 14px 24px; border-radius: 16px; border: 2px solid var(--cream);
+            background: var(--cream); color: var(--night); font: 600 20px var(--display); text-decoration: none; cursor: pointer; }
+  .hs-btn.ghost { background: transparent; color: var(--cream); border-color: rgba(255,243,220,.35); }
+  .hs-btn:hover { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+  .hs-copied { min-height: 26px; margin-top: 14px; color: var(--lamp); font-size: 16px; }
+</style>
 </head>
 <body>
 <header class="top" style="position:absolute;left:0;right:0"><div class="wrap">
@@ -29,7 +41,7 @@
     <div class="stores">
       <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></a>
       <a class="store soon" data-platform="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><small>Later on the</small><strong>App Store</strong></span></a>
-      <a class="notify" href="mailto:hello@nooklight.net?subject=Tell%20me%20when%20Hide%20%26%20Seek%20is%20out">Email me when it's out</a>
+      <a class="notify" href="#updates">Email me when it's out</a>
     </div>
     <ul class="facts"><li>1 to 4 players</li><li>Online with friends or offline with bots</li><li>No chat, no sign-up</li></ul>
   </div>
@@ -68,14 +80,20 @@
   </div>
 </div></section>
 
-<section class="cta"><div class="wrap">
+<section class="cta" id="updates" tabindex="-1"><div class="wrap">
   <h2>Ready, or not?</h2>
   <p>Coming soon to Google Play. We'll email you when it's out.</p>
   <div class="stores">
     <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></a>
     <a class="store soon" data-platform="ios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg><span><small>Later on the</small><strong>App Store</strong></span></a>
-    <a class="notify" href="mailto:hello@nooklight.net?subject=Tell%20me%20when%20Hide%20%26%20Seek%20is%20out">Email me when it's out</a>
   </div>
+  <p class="hs-mail" id="hs-addr">hello@nooklight.net</p>
+  <div class="hs-actions">
+    <button class="hs-btn" type="button" id="hs-copy">Copy email address</button>
+    <a class="hs-btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net&amp;su=Tell%20me%20when%20Hide%20%26%20Seek%20is%20out" target="_blank" rel="noopener">Write in Gmail</a>
+    <a class="hs-btn ghost" href="mailto:hello@nooklight.net?subject=Tell%20me%20when%20Hide%20%26%20Seek%20is%20out">Open my email app</a>
+  </div>
+  <p class="hs-copied" id="hs-copied" role="status" aria-live="polite"></p>
 </div></section>
 </main>
 
@@ -85,5 +103,22 @@
   <nav aria-label="Legal"><a href="../privacy.html">Privacy policy</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
+<script>
+  // Copy the email address (a mailto link alone does nothing on computers without a mail app).
+  document.getElementById("hs-copy").addEventListener("click", function () {
+    var out = document.getElementById("hs-copied");
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("hs-addr"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      out.textContent = "The address is selected. Press Ctrl+C or Cmd+C to copy it.";
+    };
+    if (navigator.clipboard) navigator.clipboard.writeText("hello@nooklight.net").then(function () { out.textContent = "Copied hello@nooklight.net"; }, fallback);
+    else fallback();
+  });
+  // "Email me when it's out" scrolls to the email section; move keyboard focus there too.
+  document.querySelector('a.notify[href="#updates"]').addEventListener("click", function () {
+    setTimeout(function () { document.getElementById("updates").focus({ preventScroll: true }); }, 0);
+  });
+</script>
 </body>
 </html>
