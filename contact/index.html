@@ -13,16 +13,21 @@
   .contact { padding: 70px 0 110px; text-align: center; background: radial-gradient(closest-side, rgba(255,181,71,.14), transparent) 50% 70% / 100% 90% no-repeat; }
   .contact h1 { font-size: clamp(42px, 6vw, 72px); }
   .contact .lede { margin: 16px auto 0; max-width: 36ch; color: var(--muted); font-size: 20px; }
-  .mail { display: inline-block; margin-top: 36px; padding: 18px 34px; border-radius: 22px; background: var(--dusk); border: 3px solid rgba(255,243,220,.18);
-          font: 600 clamp(26px, 5vw, 42px) var(--display); color: var(--cream); user-select: all; }
-  .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 200px; padding: 14px 24px; border-radius: 16px; border: 2px solid var(--cream);
-         background: var(--cream); color: var(--night); font: 600 20px var(--display); text-decoration: none; cursor: pointer; }
-  .actions .btn.ghost { background: transparent; color: #FFF3DC; border-color: rgba(255,243,220,.35); }
-  .actions .btn:hover { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
-  .copied { min-height: 26px; margin-top: 14px; color: var(--lamp); font-size: 16px; }
-  .topics { margin: 46px auto 0; max-width: 560px; text-align: left; color: var(--muted); }
-  .topics li + li { margin-top: 8px; }
+  .cform { max-width: 560px; margin: 36px auto 0; text-align: left; }
+  .cform label.lead { display: block; margin: 18px 0 8px; font: 600 20px var(--display); }
+  .cform .opt { font: 400 16px var(--body); color: var(--muted); }
+  .cform input[type="text"], .cform input[type="email"], .cform textarea { width: 100%; padding: 14px 18px; border-radius: 16px; border: 2px solid var(--cream); background: var(--night); color: var(--cream); font: 400 19px var(--body); }
+  .cform textarea { min-height: 170px; resize: vertical; }
+  .cform ::placeholder { color: rgba(255,243,220,.5); }
+  .cform input:focus-visible, .cform textarea:focus-visible, .cform button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+  .cform .tick { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; font-size: 17px; }
+  .cform .tick input { width: 24px; height: 24px; flex: none; margin: 1px 0 0; accent-color: var(--lamp); }
+  .cform .go { margin-top: 22px; padding: 14px 28px; border-radius: 16px; border: 2px solid var(--cream); background: var(--cream); color: var(--night); font: 600 20px var(--display); cursor: pointer; }
+  .cform .go:hover { background: var(--lamp); border-color: var(--lamp); }
+  .cform .go[disabled] { opacity: .6; cursor: progress; }
+  .cform .fine { margin-top: 14px; color: var(--muted); font-size: 16px; }
+  .cform .msg { min-height: 26px; margin-top: 12px; color: var(--lamp); font-size: 18px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -32,31 +37,62 @@
 </div></header>
 <main class="contact"><div class="wrap">
   <h1>Say hi</h1>
-  <p class="lede">Questions, bug reports, ideas for the next game, or press? We read every email.</p>
-  <div class="mail" id="addr">hello@nooklight.net</div>
-  <div class="actions">
-    <button class="btn" type="button" id="copy">Copy email address</button>
-    <a class="btn ghost" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net" target="_blank" rel="noopener">Write in Gmail</a>
-    <a class="btn ghost" href="mailto:hello@nooklight.net">Open my email app</a>
+  <p class="lede">Questions, bug reports, ideas for the next game, or press? We read every message.</p>
+  <form class="cform" id="cform" method="post" action="/api/contact">
+    <label class="lead" for="c-name">Your name <span class="opt">(optional)</span></label>
+    <input id="c-name" name="name" type="text" autocomplete="name" maxlength="100">
+    <label class="lead" for="c-email">Email address</label>
+    <input id="c-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <label class="lead" for="c-msg">Message</label>
+    <textarea id="c-msg" name="message" minlength="10" maxlength="3000" required placeholder="What's on your mind? If something broke, tell us your phone model and what happened."></textarea>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <input type="hidden" name="t" id="c-t" value="">
+    <label class="tick"><input type="checkbox" name="age" value="yes" required> <span>I'm a parent or I'm 16 or older</span></label>
+    <button class="go" type="submit">Send message</button>
+    <p class="fine">We'll use your email only to reply. We don't add you to the newsletter. <a href="../privacy-policy/#contact">How we handle messages</a></p>
+    <p class="msg" id="c-msg-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="alt-mail">
+    <p>Or email us at <strong>hello@nooklight.net</strong></p>
+    <div class="alt-actions">
+      <button type="button" data-copy-mail>Copy email address</button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="mailto:hello@nooklight.net">Open my email app</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
   </div>
-  <p class="copied" id="copied" role="status" aria-live="polite"></p>
-  <ul class="topics">
-    <li>Something broken? Tell us your phone model and what happened.</li>
-    <li>Want to know when a game comes out? Just say which one.</li>
-    <li>Privacy questions: see our <a href="../privacy-policy/">privacy policy</a>.</li>
-  </ul>
 </div></main>
 <footer><div class="wrap">
   <span>© 2026 Nooklight</span>
   <nav aria-label="Footer"><a href="../">All games</a><a class="hide-sm" href="../news/">News</a><a href="../privacy-policy/">Privacy</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
+<script src="../js/signup.js"></script>
 <script>
-  document.getElementById("copy").addEventListener("click", function () {
-    var done = function () { document.getElementById("copied").textContent = "Copied hello@nooklight.net"; };
-    if (navigator.clipboard) navigator.clipboard.writeText("hello@nooklight.net").then(done, function () { document.getElementById("copied").textContent = "Select the address above and copy it"; });
-    else document.getElementById("copied").textContent = "Select the address above and copy it";
-  });
+  // Contact form: send in the page when JavaScript is on; without it the form posts and comes back with a message.
+  (function () {
+    var f = document.getElementById("cform"), out = document.getElementById("c-msg-status");
+    document.getElementById("c-t").value = Date.now();
+    var errors = { email: "That email address doesn't look right.", short: "Please write a little more, at least 10 characters.", age: "Please confirm you're a parent or 16 or older.",
+                   fast: "That was quick! Please wait a moment and send again.", send: "We couldn't send that just now. Please try again, or email hello@nooklight.net.",
+                   origin: "That didn't go through. Please try again.", bad: "That didn't go through. Please try again." };
+    var q = new URLSearchParams(location.search);
+    if (q.get("sent")) out.textContent = "Thanks! Your message is on its way to us. We'll reply by email.";
+    else if (q.get("error")) out.textContent = errors[q.get("error")] || errors.bad;
+    f.addEventListener("submit", function (e) {
+      if (!window.fetch || !f.checkValidity()) return;
+      e.preventDefault();
+      var btn = f.querySelector(".go"); btn.disabled = true; out.textContent = "Sending...";
+      fetch(f.action, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (d.ok) { out.textContent = "Thanks! Your message is on its way to us. We'll reply by email."; f.reset(); document.getElementById("c-t").value = Date.now(); }
+          else out.textContent = errors[d.code] || errors.bad;
+          btn.disabled = false;
+        })
+        .catch(function () { out.textContent = errors.send; btn.disabled = false; });
+    });
+  })();
 </script>
 </body>
 </html>
