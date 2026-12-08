@@ -72,10 +72,7 @@
   .nd .state .soon li::before { background: transparent; border: 2px solid var(--nd-pink); }
   .nd .state .note { margin-top: 28px; padding: 14px 18px; border-left: 4px solid var(--nd-pink); background: rgba(255,255,255,.05); color: var(--muted); font-size: 16px; max-width: 70ch; }
 
-  .nd .touch { padding: 40px 0 70px; }
-  .nd .touch h2 { font-size: clamp(30px, 3.6vw, 44px); }
-  .nd .touch p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
-
+  .nd .cta { background: radial-gradient(ellipse at 50% 100%, rgba(255,61,154,.2), transparent 60%); }
   @media (max-width: 1100px) {
     .nd .g-hero { display: block; min-height: 0; padding: 78px 0 50px; }
     .nd .g-hero .banner { position: static; display: block; height: auto; aspect-ratio: 2 / 1; object-position: 70% 50%; margin-bottom: 26px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
@@ -106,6 +103,7 @@
     <p class="lede">A portrait, one-thumb street racer built around 1v1 duels. Swipe between lanes, slip through traffic, time your nitro and shove your rival off the racing line before the finish.</p>
     <div class="stores">
       <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Android first, later on</small><strong>Google Play</strong></span></a>
+      <a class="notify" href="#updates">Email me updates</a>
     </div>
     <ul class="facts"><li>Free to play</li><li>One thumb, portrait</li><li>1v1 duels, plus an endless solo run</li><li>An invented coastal city</li></ul>
   </div>
@@ -163,9 +161,27 @@
   <p class="note">The pictures on this page are concept art, not screenshots. In the prototype today your rival is computer-driven.</p>
 </div></section>
 
-<section class="touch"><div class="wrap">
-  <h2>Want to hear when it's ready?</h2>
-  <p>Say hi at <a href="mailto:hello@nooklight.net">hello@nooklight.net</a> or use the <a href="../contact/">contact form</a>. News about Nitro Duel will show up under <a href="../news/">News</a>.</p>
+<section class="cta" id="updates" tabindex="-1"><div class="wrap">
+  <h2>Get notified</h2>
+  <p>Nitro Duel is in development. Leave your email and we'll tell you when you can play.</p>
+  <form class="signup" method="post" action="https://app.kit.com/forms/10303735/subscriptions" data-game="nitro-duel">
+    <label class="lead" for="nd-email">Email address</label>
+    <div class="row">
+      <input id="nd-email" type="email" name="email_address" autocomplete="email" placeholder="you@example.com" required>
+      <button class="go" type="submit">Sign me up</button>
+    </div>
+    <p class="fine">News about Nitro Duel only, about one email a month at most. We'll ask you to confirm first. Unsubscribe anytime. <a href="../privacy-policy/#newsletter">How we use your email</a></p>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="alt-mail">
+    <p>Or email us at <strong>hello@nooklight.net</strong></p>
+    <div class="alt-actions">
+      <button type="button" data-copy-mail>Copy email address</button>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@nooklight.net&amp;su=Tell%20me%20about%20Nitro%20Duel" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="mailto:hello@nooklight.net?subject=Tell%20me%20about%20Nitro%20Duel">Open my email app</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
+  </div>
 </div></section>
 </main>
 
@@ -174,5 +190,6 @@
   <nav aria-label="Footer"><a href="../">All games</a><a href="../news/">News</a><a href="../contact/">Contact</a><a href="../press/">Press</a><a href="../privacy-policy/">Privacy</a></nav>
 </div></footer>
 <script src="../js/site.js"></script>
+<script src="../js/signup.js"></script>
 </body>
 </html>

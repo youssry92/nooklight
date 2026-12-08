@@ -5,6 +5,7 @@
 #   Secret   KIT_API_KEY               Kit API key (Kit > Settings > Developer)
 #   Variable KIT_SEGMENT_SOUS_CHEF     numeric id of the Kit segment "Sous Chef" (subscribed via the Sous Chef form)
 #   Variable KIT_SEGMENT_HIDE_SEEK     numeric id of the Kit segment "Hide and Seek"
+#   Variable KIT_SEGMENT_NITRO_DUEL    numeric id of the Kit segment "Nitro Duel"
 name: News post to Kit draft
 on:
   push:
@@ -37,10 +38,11 @@ jobs:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
           SEG_SOUS_CHEF: ${{ vars.KIT_SEGMENT_SOUS_CHEF }}
           SEG_HIDE_SEEK: ${{ vars.KIT_SEGMENT_HIDE_SEEK }}
+          SEG_NITRO_DUEL: ${{ vars.KIT_SEGMENT_NITRO_DUEL }}
         run: |
           python3 - <<'PY'
           import html, json, os, re, sys, urllib.request
-          segs = {"sous-chef": os.environ.get("SEG_SOUS_CHEF"), "hide-and-seek": os.environ.get("SEG_HIDE_SEEK")}
+          segs = {"sous-chef": os.environ.get("SEG_SOUS_CHEF"), "hide-and-seek": os.environ.get("SEG_HIDE_SEEK"), "nitro-duel": os.environ.get("SEG_NITRO_DUEL")}
           for path in [l.strip() for l in open("new_posts.txt") if l.strip()]:
               src = open(path, encoding="utf-8").read()
               get = lambda pat: html.unescape(re.search(pat, src, re.S).group(1).strip())
