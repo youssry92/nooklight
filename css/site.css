@@ -277,3 +277,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 .lost .links a { padding: 12px 22px; border-radius: 16px; border: 2px solid var(--cream); color: var(--cream); text-decoration: none; font: 600 20px var(--display); }
 .lost .links a:first-child { background: var(--cream); color: var(--night); }
 .lost .links a:hover, .lost .links a:focus-visible { background: var(--lamp); border-color: var(--lamp); color: var(--night); }
+
+/* ---------- home: three doors ---------- */
+.hero .wrap.wide { grid-template-columns: .8fr 1.7fr; gap: 44px; }
+.doors.three { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.doors.three .door:nth-child(2) .frame { aspect-ratio: 3 / 4.1; }
+.doors.three .door:nth-child(3) .frame { aspect-ratio: 3 / 3.8; }
+.doors.three .door .name { font-size: 22px; }
+@media (max-width: 860px) { .hero .wrap.wide { grid-template-columns: 1fr; gap: 36px; } }
+@media (max-width: 640px) {
+  .doors.three { grid-template-columns: 1fr 1fr; }
+  .doors.three .door:nth-child(3) { grid-column: 1 / -1; width: 50%; justify-self: center; margin-top: 10px; }
+}

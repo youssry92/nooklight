@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head><script>document.documentElement.className+=" js"</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro Duel · Nooklight</title>
+<meta name="description" content="Nitro Duel is a portrait, one-thumb street racer built around 1v1 duels: swipe lanes, slip through traffic and time your nitro. In development for Android.">
+<meta property="og:title" content="Nitro Duel">
+<meta property="og:description" content="Two cars. One road. Nose ahead wins. A one-thumb street racer, in development for Android.">
+<meta property="og:image" content="https://nooklight.net/img/nd/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nooklight.net/nitro-duel/"><meta property="og:site_name" content="Nooklight"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nooklight.net/nitro-duel/">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#070B24">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600&family=Saira+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Nitro Duel","url":"https://nooklight.net/nitro-duel/","image":"https://nooklight.net/img/nd/og.jpg","description":"A portrait, one-thumb street racer built around 1v1 duels. In development for Android.","gamePlatform":"Android","genre":"Racing","publisher":{"@type":"Organization","name":"Nooklight","url":"https://nooklight.net/"}}</script>
+<style>
+  /* Nitro Duel's own night-street look inside the Nooklight frame */
+  .nd { --night: #070B24; --dusk: #0F1640; --plum: #2A2F73; --lamp: #35E6F2; --ember: #FF3D9A; --nd-cyan: #35E6F2; --nd-pink: #FF3D9A; --nd-head: "Saira Condensed", "Arial Narrow", system-ui, sans-serif; background: var(--night); }
+  .nd h1, .nd h2, .nd h3 { font-family: var(--nd-head); font-weight: 800; font-style: italic; letter-spacing: .005em; text-transform: none; }
+  .nd .status.dev { background: var(--nd-cyan); color: #04122A; }
+  .nd a { color: var(--nd-cyan); }
+  .nd a:focus-visible, .nd button:focus-visible { outline-color: var(--nd-cyan); }
+
+  .nd .g-hero { padding: 120px 0 70px; min-height: min(50vw, 760px); display: flex; align-items: center; isolation: isolate; }
+  .nd .g-hero::after { display: none; }
+  .nd .g-hero .banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; z-index: -2; }
+  .nd .g-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,11,36,.9) 0%, rgba(7,11,36,.62) 34%, transparent 56%), linear-gradient(0deg, var(--night) 0%, transparent 18%); }
+  .nd .g-hero .wrap { display: block; }
+  .nd .g-hero .wrap > div { max-width: 440px; }
+  .nd .g-hero .lede { text-shadow: 0 1px 10px rgba(7,11,36,.95); }
+  .nd .g-hero h1 { margin-top: 16px; max-width: none; }
+  .nd .g-hero h1 img { display: block; width: min(100%, 520px); height: auto; }
+  .nd .g-hero .tag { font: 800 clamp(26px, 3vw, 36px)/1.1 var(--nd-head); font-style: italic; color: #fff; max-width: 20ch; }
+  .nd .g-hero .lede { margin-top: 14px; color: var(--muted); max-width: 42ch; }
+  .nd .facts li::before { background: var(--nd-pink); transform: skewX(-14deg); border-radius: 2px; width: 10px; height: 14px; }
+  .nd .store.soon { border-color: rgba(233,247,255,.35); color: #E9F7FF; }
+
+  .nd .plays { padding: 40px 0 20px; }
+  .nd .plays h2 { font-size: clamp(34px, 4vw, 52px); }
+  .nd .plays .grid > div { border-top: 4px solid var(--nd-cyan); }
+  .nd .plays .grid > div:nth-child(2) { border-color: var(--nd-pink); }
+  .nd .plays .grid > div:nth-child(3) { border-color: #E9F7FF; }
+  .nd .plays h3 { font-size: 28px; }
+
+  .nd .city { position: relative; margin-top: 50px; padding: 80px 0; overflow: hidden; isolation: isolate; }
+  .nd .city > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; z-index: -2; }
+  .nd .city::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,11,36,.92) 0%, rgba(7,11,36,.7) 45%, rgba(7,11,36,.25) 100%); }
+  .nd .city h2 { font-size: clamp(34px, 4vw, 52px); max-width: 14ch; }
+  .nd .city p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
+  .nd .city strong { color: #fff; }
+  .nd .times { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 0; padding: 0; list-style: none; }
+  .nd .times li { font: 800 20px var(--nd-head); font-style: italic; padding: 4px 16px; border-radius: 4px; transform: skewX(-12deg); background: rgba(255,255,255,.1); border: 1px solid rgba(233,247,255,.4); }
+  .nd .times li span { display: inline-block; transform: skewX(12deg); }
+
+  .nd .garage { padding: 70px 0 10px; }
+  .nd .garage .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+  .nd .garage h2 { font-size: clamp(34px, 4vw, 52px); }
+  .nd .garage p { margin-top: 14px; color: var(--muted); max-width: 46ch; }
+  .nd .garage img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 60px -26px rgba(0,0,0,.85), 0 0 80px -30px rgba(255,61,154,.5); }
+  .nd .parts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .nd .parts li { padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(53,230,242,.5); color: #E9F7FF; font-size: 16px; }
+
+  .nd .state { padding: 70px 0 30px; }
+  .nd .state h2 { font-size: clamp(34px, 4vw, 52px); }
+  .nd .state .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+  .nd .state h3 { font-size: 26px; }
+  .nd .state ul { margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); }
+  .nd .state li { padding: 6px 0 6px 26px; position: relative; }
+  .nd .state li::before { content: ""; position: absolute; left: 4px; top: 14px; width: 10px; height: 10px; transform: skewX(-14deg); background: var(--nd-cyan); }
+  .nd .state .soon li::before { background: transparent; border: 2px solid var(--nd-pink); }
+  .nd .state .note { margin-top: 28px; padding: 14px 18px; border-left: 4px solid var(--nd-pink); background: rgba(255,255,255,.05); color: var(--muted); font-size: 16px; max-width: 70ch; }
+
+  .nd .touch { padding: 40px 0 70px; }
+  .nd .touch h2 { font-size: clamp(30px, 3.6vw, 44px); }
+  .nd .touch p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
+
+  @media (max-width: 1100px) {
+    .nd .g-hero { display: block; min-height: 0; padding: 78px 0 50px; }
+    .nd .g-hero .banner { position: static; display: block; height: auto; aspect-ratio: 2 / 1; object-position: 70% 50%; margin-bottom: 26px; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+    .nd .g-hero::before { display: none; }
+    .nd .g-hero .wrap > div { max-width: 560px; }
+  }
+  @media (max-width: 640px) { .nd .g-hero .banner { aspect-ratio: 4 / 3; object-position: 85% 50%; } }
+  @media (max-width: 860px) {
+    .nd .garage .wrap, .nd .state .cols { grid-template-columns: 1fr; gap: 28px; }
+    .nd .city::before { background: linear-gradient(0deg, rgba(7,11,36,.9), rgba(7,11,36,.55)); }
+  }
+</style>
+</head>
+<body class="nd">
+<header class="top" style="position:absolute;left:0;right:0"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/mark.svg" alt=""><span>nook<b style="color:#FFB547">light</b></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-main"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button><nav id="nav-main" aria-label="Main"><a href="../hide-and-seek/">Hide &amp; Seek</a><a href="../sous-chef/">Sous Chef</a><a href="./" aria-current="page">Nitro Duel</a><a href="../news/">News</a><a href="../contact/">Contact</a></nav>
+</div></header>
+
+<main>
+<section class="g-hero">
+  <img class="banner" src="../img/nd/header.jpg" width="1774" height="887" alt="Concept art: a cyan car and a pink car racing along a coastal highway at dusk toward a city skyline" fetchpriority="high">
+  <div class="wrap">
+  <div>
+    <span class="status dev">In development</span>
+    <h1><img src="../img/nd/logo.png" width="1000" height="152" alt="Nitro Duel"></h1>
+    <p class="tag" style="margin-top:22px">Two cars. One road. Nose ahead wins.</p>
+    <p class="lede">A portrait, one-thumb street racer built around 1v1 duels. Swipe between lanes, slip through traffic, time your nitro and shove your rival off the racing line before the finish.</p>
+    <div class="stores">
+      <a class="store soon" data-platform="android"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg><span><small>Android first, later on</small><strong>Google Play</strong></span></a>
+    </div>
+    <ul class="facts"><li>Free to play</li><li>One thumb, portrait</li><li>1v1 duels, plus an endless solo run</li><li>An invented coastal city</li></ul>
+  </div>
+  </div>
+</section>
+
+<section class="plays" id="duel"><div class="wrap">
+  <h2>How a duel works</h2>
+  <div class="grid">
+    <div><h3>One thumb is enough</h3><p>Swipe to change lanes. Hold to brake. Hold to burn your nitro. That's the whole control scheme, and it works in portrait with one hand.</p></div>
+    <div><h3>Traffic is the third driver</h3><p>Weave through slower cars while your rival does the same. Contact has rules, and a good shunt can decide the race. Flash your headlights and the car ahead might move over.</p></div>
+    <div><h3>Nose ahead wins</h3><p>Race a sprint of 2, 4 or 8 km against a rival, or go solo on an endless run. Switch between a chase camera and a cockpit view with working dials.</p></div>
+  </div>
+</div></section>
+
+<section class="city" aria-labelledby="city-title">
+  <img src="../img/nd/skyline.jpg" width="1536" height="1024" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 id="city-title">A city that isn't real</h2>
+    <p>Nitro Duel is set on an <strong>invented coastal city</strong>. The cars, the signs and the skyline are all made up, so there are no real brands and no real places. Just a long road by the sea.</p>
+    <ul class="times" aria-label="Times of day"><li><span>Afternoon</span></li><li><span>Sunset</span></li><li><span>Night</span></li></ul>
+  </div>
+</section>
+
+<section class="garage" aria-labelledby="garage-title"><div class="wrap">
+  <div>
+    <h2 id="garage-title">Build the car, climb the classes</h2>
+    <p>Earn upgrades between races and make the car yours. Cars race in classes from D upward, so a duel is between cars that are close in pace.</p>
+    <ul class="parts" aria-label="Upgrades"><li>Engine</li><li>Acceleration</li><li>Nitro</li><li>Handling</li><li>Armour</li><li>Paint</li></ul>
+  </div>
+  <img src="../img/nd/duel.jpg" width="1200" height="1200" alt="Concept art: a cyan car and a pink car racing toward a city skyline at night" loading="lazy">
+</div></section>
+
+<section class="state" id="status" aria-labelledby="status-title"><div class="wrap">
+  <h2 id="status-title">Where it stands</h2>
+  <div class="cols">
+    <div>
+      <h3>Playable in the prototype</h3>
+      <ul>
+        <li>Lane racing with nitro, braking and traffic</li>
+        <li>Sprint duels at three lengths, and an endless run</li>
+        <li>Chase camera and a live cockpit view</li>
+        <li>The garage, upgrades and car classes</li>
+      </ul>
+    </div>
+    <div class="soon">
+      <h3>Still to come</h3>
+      <ul>
+        <li>Live online duels against other players</li>
+        <li>More cars and more cities</li>
+        <li>A public test and a release date. We don't have one yet.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">The pictures on this page are concept art, not screenshots. In the prototype today your rival is computer-driven.</p>
+</div></section>
+
+<section class="touch"><div class="wrap">
+  <h2>Want to hear when it's ready?</h2>
+  <p>Say hi at <a href="mailto:hello@nooklight.net">hello@nooklight.net</a> or use the <a href="../contact/">contact form</a>. News about Nitro Duel will show up under <a href="../news/">News</a>.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Nooklight. Questions? <a href="mailto:hello@nooklight.net">hello@nooklight.net</a></span>
+  <nav aria-label="Footer"><a href="../">All games</a><a href="../news/">News</a><a href="../contact/">Contact</a><a href="../press/">Press</a><a href="../privacy-policy/">Privacy</a></nav>
+</div></footer>
+<script src="../js/site.js"></script>
+</body>
+</html>
